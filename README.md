@@ -45,7 +45,8 @@ VITE_SUPABASE_ANON_KEY=your_anon_key
 2. Navigate to SQL Editor
 3. Copy the contents of `setup-database.sql`
 4. Paste and run it in the SQL Editor
-5. This will create all tables, set up RLS policies, and insert sample data
+5. Do the same with `access-rules.sql`, which sets up the RLS policies
+6. Add yourself as admin, as described in `DATABASE_SETUP.md`
 
 ### 4. Run Development Server
 
@@ -77,7 +78,8 @@ npm run build
 All tables use Row Level Security (RLS):
 - Public users can view products, drops, and workshops
 - Public users can submit orders, leads, and contacts
-- Authenticated users (future admin) can manage all data
+- Signed-in customers can view their own orders
+- Admins (listed in `admin_users`) can manage all data
 
 ## Routes
 

@@ -11,7 +11,8 @@
 2. Navigate to **SQL Editor**
 3. Copy the entire contents of `setup-database.sql`
 4. Paste and execute in the SQL Editor
-5. Verify all tables were created successfully
+5. Do the same with `access-rules.sql`
+6. Verify all tables were created successfully
 
 ## Step 2: Environment Variables
 

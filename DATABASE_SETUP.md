@@ -8,7 +8,20 @@
 4. Click **New Query**
 5. Copy and paste the entire contents of `setup-database.sql`
 6. Click **Run** or press `Ctrl+Enter`
-7. Wait for "Database setup complete! Sample data has been inserted." message
+7. Wait for the "Database setup complete!" message
+8. Do the same with `access-rules.sql`. It works on a new or an existing database
+9. Add yourself as admin (see below)
+
+## Add an Admin
+
+Create the account in **Authentication** → **Users**, then run:
+
+```sql
+INSERT INTO admin_users (user_id)
+SELECT id FROM auth.users WHERE email = 'you@example.com';
+```
+
+Admins can only be added or removed from the SQL Editor.
 
 ## What Gets Created
 
@@ -29,9 +42,12 @@ All tables have Row Level Security enabled with these policies:
   - View all drops, products, and workshops
   - Submit leads, orders, and contact messages
 
-- **Authenticated users can:**
-  - View all data (for future admin dashboard)
-  - Manage drops, products, and workshops
+- **Signed-in customers can also:**
+  - View their own orders
+
+- **Admins (listed in `admin_users`) can:**
+  - View all data
+  - Manage orders, drops, products, and workshops
 
 ### Sample Data
 
@@ -171,7 +187,7 @@ This is fine - it means tables already exist. The script uses `IF NOT EXISTS` to
 
 ### RLS policy errors
 
-If you get policy errors, the script drops and recreates them. This is normal.
+Run `access-rules.sql` again. It drops and recreates every policy.
 
 ### No sample data showing
 

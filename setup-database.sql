@@ -1,5 +1,5 @@
 -- ELISU Database Setup Script
--- Run this in your Supabase SQL Editor to set up the database
+-- Run this in your Supabase SQL Editor to set up the database, then run access-rules.sql
 
 -- Create leads table
 CREATE TABLE IF NOT EXISTS leads (
@@ -80,95 +80,7 @@ ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contacts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE workshops ENABLE ROW LEVEL SECURITY;
 
--- Drop existing policies if they exist
-DROP POLICY IF EXISTS "Anyone can insert leads" ON leads;
-DROP POLICY IF EXISTS "Authenticated users can view all leads" ON leads;
-DROP POLICY IF EXISTS "Anyone can view drops" ON drops;
-DROP POLICY IF EXISTS "Authenticated users can manage drops" ON drops;
-DROP POLICY IF EXISTS "Anyone can view products" ON products;
-DROP POLICY IF EXISTS "Authenticated users can manage products" ON products;
-DROP POLICY IF EXISTS "Anyone can create orders" ON orders;
-DROP POLICY IF EXISTS "Authenticated users can view all orders" ON orders;
-DROP POLICY IF EXISTS "Authenticated users can update orders" ON orders;
-DROP POLICY IF EXISTS "Anyone can submit contact forms" ON contacts;
-DROP POLICY IF EXISTS "Authenticated users can view contacts" ON contacts;
-DROP POLICY IF EXISTS "Anyone can view workshops" ON workshops;
-DROP POLICY IF EXISTS "Authenticated users can manage workshops" ON workshops;
-
--- RLS Policies for leads table
-CREATE POLICY "Anyone can insert leads"
-  ON leads FOR INSERT
-  TO anon
-  WITH CHECK (true);
-
-CREATE POLICY "Authenticated users can view all leads"
-  ON leads FOR SELECT
-  TO authenticated
-  USING (true);
-
--- RLS Policies for drops table
-CREATE POLICY "Anyone can view drops"
-  ON drops FOR SELECT
-  TO anon
-  USING (true);
-
-CREATE POLICY "Authenticated users can manage drops"
-  ON drops FOR ALL
-  TO authenticated
-  USING (true)
-  WITH CHECK (true);
-
--- RLS Policies for products table
-CREATE POLICY "Anyone can view products"
-  ON products FOR SELECT
-  TO anon
-  USING (true);
-
-CREATE POLICY "Authenticated users can manage products"
-  ON products FOR ALL
-  TO authenticated
-  USING (true)
-  WITH CHECK (true);
-
--- RLS Policies for orders table
-CREATE POLICY "Anyone can create orders"
-  ON orders FOR INSERT
-  TO anon
-  WITH CHECK (true);
-
-CREATE POLICY "Authenticated users can view all orders"
-  ON orders FOR SELECT
-  TO authenticated
-  USING (true);
-
-CREATE POLICY "Authenticated users can update orders"
-  ON orders FOR UPDATE
-  TO authenticated
-  USING (true)
-  WITH CHECK (true);
-
--- RLS Policies for contacts table
-CREATE POLICY "Anyone can submit contact forms"
-  ON contacts FOR INSERT
-  TO anon
-  WITH CHECK (true);
-
-CREATE POLICY "Authenticated users can view contacts"
-  ON contacts FOR SELECT
-  TO authenticated
-  USING (true);
-
--- RLS Policies for workshops table
-CREATE POLICY "Anyone can view workshops"
-  ON workshops FOR SELECT
-  TO anon
-  USING (true);
-
-CREATE POLICY "Authenticated users can manage workshops"
-  ON workshops FOR ALL
-  TO authenticated
-  USING (true)
-  WITH CHECK (true);
+-- No table can be read or written through the API until access-rules.sql runs
 
 -- Create indexes for better query performance
 CREATE INDEX IF NOT EXISTS idx_products_drop_id ON products(drop_id);
@@ -244,4 +156,4 @@ VALUES (
 ON CONFLICT DO NOTHING;
 
 -- Success message
-SELECT 'Database setup complete! Sample data has been inserted.' as message;
+SELECT 'Database setup complete! Sample data has been inserted. Now run access-rules.sql.' as message;
