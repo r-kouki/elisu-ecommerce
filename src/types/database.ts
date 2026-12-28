@@ -104,6 +104,7 @@ export interface Database {
           quantity: number;
           notes: string | null;
           status: string;
+          user_id: string | null;
           created_at: string;
         };
         Insert: {
@@ -118,6 +119,7 @@ export interface Database {
           quantity?: number;
           notes?: string | null;
           status?: string;
+          user_id?: string | null;
           created_at?: string;
         };
         Update: {
@@ -132,6 +134,7 @@ export interface Database {
           quantity?: number;
           notes?: string | null;
           status?: string;
+          user_id?: string | null;
           created_at?: string;
         };
       };
